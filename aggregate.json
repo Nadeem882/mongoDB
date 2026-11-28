@@ -25,3 +25,9 @@ db.carss.aggregate([
     }}
 ])
 
+db.carss.aggregate([
+    {$match:{
+        maker : "Hyundai",
+        "engine.cc" : {$gt:1200}
+    }}
+])
