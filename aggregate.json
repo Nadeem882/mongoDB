@@ -1,0 +1,27 @@
+db.carss.aggregate([
+    {$group:{
+        _id : "$maker"
+    }}
+])
+
+db.carss.aggregate([
+    {$group:{
+        _id : "$maker",
+        Totalcar : {$sum:1}
+    }}
+])
+
+db.carss.aggregate([
+    {$group:{
+        _id : "$maker",
+            Average : {$avg:"$price"}
+    }}
+])
+
+db.carss.aggregate([
+    {$group:{
+        _id : "$fuel_type",
+        Totalcar : {$sum:1}
+    }}
+])
+
