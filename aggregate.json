@@ -86,3 +86,11 @@ db.carss.aggregate([
   }},
   {$sort:{model:-1}} //this 
 ])
+
+db.carss.aggregate([
+  {$sortByCount:"$maker"}
+])
+
+db.carss.aggregate([
+  {$sortByCount:"$maker"}
+])
