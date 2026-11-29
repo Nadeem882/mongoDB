@@ -31,3 +31,58 @@ db.carss.aggregate([
         "engine.cc" : {$gt:1200}
     }}
 ])
+
+db.carss.aggregate([
+    {$match:{
+        maker : "Hyundai"
+    }},
+    {$count : "Total cars"}
+])
+
+db.carss.aggregate([
+    {$match:{
+        maker : "Hyundai"
+    }},
+    {$group:{
+        _id:"$fuel_type",
+        totalcar:{$sum:1}
+        }}
+])
+
+db.carss.aggregate([
+    {$match:{
+        maker : "Hyundai"
+    }},
+  {$project:{
+   _id:0,
+    maker:1,
+    model:1,
+    fuel_type:1
+  }}
+])
+
+db.carss.aggregate([
+    {$match:{
+        maker : "Hyundai"
+    }},
+  {$project:{
+   _id:0,
+    maker:1,
+    model:1,
+    fuel_type:1
+  }},
+  {$sort:{model:1}}
+])
+
+db.carss.aggregate([
+    {$match:{
+        maker : "Hyundai"
+    }},
+  {$project:{
+   _id:0,
+    maker:1,
+    model:1,
+    fuel_type:1
+  }},
+  {$sort:{model:-1}} //this 
+])
