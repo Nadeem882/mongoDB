@@ -16,3 +16,13 @@ db.carss.aggregate([
     }}
 ])
 
+db.carss.aggregate([
+    {$project:{
+        _id:0,
+        model:1,
+        price:1
+    }},
+    {$addFields:{
+        priceInlakhs:{$divide:["$price",100000]}
+    }}
+])
