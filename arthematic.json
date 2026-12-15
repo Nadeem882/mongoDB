@@ -26,3 +26,29 @@ db.carss.aggregate([
         priceInlakhs:{$divide:["$price",100000]}
     }}
 ])
+
+db.carss.aggregate([
+    {$project:{
+        _id:0,
+        model:1,
+        price:1
+    }},
+    {$addFields:{
+        priceInlakhs:{$round:[{$divide:["$price",90000]}]}
+    }}
+])
+
+db.carss.aggregate([
+   {$match:{maker: "Hyundai"}
+   },
+   {$set:{total_Service_cost:{
+   $sum:"$service_history.cost"
+   }}},
+   {$project:{
+    _id:0,
+    model:1,
+    total_Service_cost:1
+   }}
+])
+
+CONDITONAL OP:
