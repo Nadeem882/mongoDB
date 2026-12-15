@@ -52,3 +52,16 @@ db.carss.aggregate([
 ])
 
 CONDITONAL OP:
+
+db.carss.aggregate([
+   {$project:{
+    _id:0,
+    model:1,
+    maker:1,
+    Fuel_category:{
+        if:{$eq:["$fuel_type","Petrol"]},
+        then :"Petrol Cars" ,
+        else :"Non_Petrol_Car"
+    }
+   }}
+])
