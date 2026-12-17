@@ -94,3 +94,11 @@ db.carss.aggregate([
    }}
 ])
 
+db.carss.aggregate([
+   {$project:{
+    _id:0,
+    model:1,
+    date:"$NOW"
+   }
+}
+])
