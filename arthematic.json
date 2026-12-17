@@ -65,3 +65,32 @@ db.carss.aggregate([
     }
    }}
 ])
+
+SWITCH:
+db.carss.aggregate([
+   {$project:{
+    _id:0,
+    model:1,
+    maker:1,
+    Price_category:{
+        $switch:{
+            branches:[
+                {
+                    case:{$lt:["$price",500000]},
+                    then:"Budget"
+                },
+                {
+                    case:{$and:[{$gt:["$price",500000]},{$lte:["$price",1000000]}]},
+                    then:"Medium"
+                },
+                {
+                    case:{$gt:["$price",1000000]},
+                    then:"Premium"
+                }
+            ],
+            default:"Unkouwn"
+        }
+    }
+   }}
+])
+
